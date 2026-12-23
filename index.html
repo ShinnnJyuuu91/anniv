@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Satu Tahun Kita</title>
+<meta name="claude:search" content="Website anniversary satu tahun untuk pasangan LDR. Berisi surat cinta, peta jarak Bandung ke Tangsel, dan cerita perjalanan kereta dengan foto. Tampilan senja yang lembut.">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Caveat:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:Nunito,sans-serif;color:#fdf4ff;background:linear-gradient(#171538,#3b2d6b 30%,#7a4f8f 60%,#c9748f 85%,#f2a98f);background-color:#171538}
+.serif{font-family:'Cormorant Garamond',serif}.hand{font-family:Caveat,cursive}
+.pola{background:#fffaf5;color:#4a2b55;padding:10px 10px 12px;border-radius:4px;box-shadow:0 18px 40px #0a062055;cursor:zoom-in}
+.pola img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.pola figcaption{font:600 1.15rem/1.15 Caveat,cursive;text-align:center;padding-top:8px}
+.fall{position:fixed;top:-20px;pointer-events:none;animation:fall linear forwards;z-index:40;color:#ffc4d6}
+@keyframes fall{to{transform:translateY(110vh) rotate(300deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.fall{display:none}}
+.pola{position:relative}
+.pola:before{content:"";position:absolute;top:-10px;left:32%;width:36%;height:20px;background:#ffd9e4b0;transform:rotate(-4deg)}
+.langit{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.bintang{position:absolute;border-radius:9px;background:#fff;animation:kedip 3s ease-in-out infinite}
+.awan{position:absolute;width:260px;height:80px;border-radius:99px;background:#ffd9ef;filter:blur(30px);opacity:.28;animation:geser 40s ease-in-out infinite alternate}
+.naik{position:absolute;bottom:-30px;color:#ffc4d6;opacity:.5;animation:naik linear infinite}
+.pita{display:flex;width:max-content;gap:14px;animation:jalan 45s linear infinite}
+.pita:hover{animation-play-state:paused}
+.pita .pola{width:150px;flex:none}
+@keyframes kedip{50%{opacity:.15}}
+@keyframes geser{to{transform:translateX(160px)}}
+@keyframes naik{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+@keyframes jalan{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.bintang,.awan,.pita,.naik{animation:none}.pita{width:auto;overflow-x:auto}}
+</style>
+</head>
+<body class="min-h-screen overflow-x-hidden">
+
+<div id="cover" class="fixed inset-0 z-50 flex flex-col items-center justify-center text-center px-6 bg-gradient-to-b from-[#171538] to-[#5b3a7c]">
+  <i data-lucide="mail-open" class="w-16 h-16 text-pink-200 animate-pulse"></i>
+  <p class="hand text-3xl mt-6">Ada surat buat kamu, sayang, <br> scroll pelan pelan yah, pelan banget</p>
+  <button id="buka" class="mt-8 rounded-full bg-pink-200 text-[#3b2d6b] font-bold px-8 py-3 focus:outline focus:outline-4 focus:outline-white">Buka suratnya</button>
+</div>
+
+<div class="langit" id="langit" aria-hidden="true">
+ <svg class="absolute right-6 top-10" width="90" height="90" viewBox="0 0 90 90" style="filter:drop-shadow(0 0 22px #ffe9b0)"><path d="M58 6a40 40 0 1 0 26 58A34 34 0 0 1 58 6Z" fill="#ffeec2"/></svg>
+ <div class="awan" style="top:18%;left:-60px"></div><div class="awan" style="top:48%;right:30px"></div><div class="awan" style="top:78%;left:10px"></div>
+</div>
+<main class="max-w-xl mx-auto px-5 text-center">
+  <header class="min-h-screen flex flex-col justify-center items-center">
+    <h1 class="serif text-6xl sm:text-7xl leading-none">Satu tahun,<br>dan aku masih memilih kamu</h1>
+    <p class="hand text-3xl mt-6 text-pink-200">Happy anniversary, <span class="nama"></span></p>
+    <p class="mt-10 text-lg"><b id="hari" class="serif text-5xl block"></b><span id="ket"></span></p>
+    <i data-lucide="chevrons-down" class="mt-10 animate-bounce"></i>
+  </header>
+
+  <p class="hand text-3xl text-pink-200 pb-8">Aku belum sempurna, tapi aku lagi jalan ke arah yang lebih baik, buat kamu.</p>
+
+  <div class="overflow-hidden -mx-5 py-6"><div class="pita" id="pita"></div></div>
+
+  <section class="py-16">
+    <h2 class="serif text-4xl">Sejauh apa pun, tetap kamu</h2>
+    <svg viewBox="0 0 340 170" class="w-full mt-6" role="img" aria-label="Jarak Tangsel ke Bandung sekitar 122 kilometer">
+      <path id="rute" d="M35 55 C120 0 190 170 305 120" fill="none" stroke="#ffd9e4" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/>
+      <circle cx="35" cy="55" r="8" fill="#9be7e0"/><circle cx="305" cy="120" r="8" fill="#ffb3c7"/>
+      <g fill="#fff" font-size="14" text-anchor="middle"><text x="40" y="84">Tangsel</text><text x="40" y="101" font-size="11">tempat kamu</text><text x="300" y="148">Bandung</text><text x="300" y="164" font-size="11">tempat aku</text></g>
+      <g><circle r="13" fill="#fffaf5"/><path d="M-6 3 C-12-4-3-10 0-4C3-10 12-4 6 3L0 8Z" fill="#d6547a"/>
+        <animateMotion dur="6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#rute"/></animateMotion></g>
+    </svg>
+    <p class="serif text-6xl">±122 km</p>
+    <p class="mt-2 opacity-90">jarak garis lurus Bandung ke Tangsel. Rel dan macetnya bisa lebih panjang, tapi rinduku selalu sampai duluan.</p>
+  </section>
+
+  <div id="cerita"></div>
+
+  <section class="py-16">
+    <div class="bg-[#fffaf5] text-[#4a2b55] rounded-lg p-7 text-left shadow-2xl">
+      <h2 class="hand text-4xl">Untuk <span class="nama"></span>,</h2>
+      <p id="surat" class="serif italic text-2xl leading-relaxed mt-4 whitespace-pre-line min-h-[28rem]"></p>
+      <p class="hand text-3xl text-right mt-4">dari the one and only your fav man, Akbar </p>
+    </div>
+  </section>
+
+  <section class="pt-10 pb-28">
+    <h2 class="serif text-5xl">Tahun kedua, bareng lagi ya?</h2>
+    <button id="ya" class="mt-8 inline-flex items-center gap-2 rounded-full bg-white text-[#b23a63] font-bold px-8 py-4 text-lg"><i data-lucide="heart"></i> Iya, mau</button>
+    <p id="jawab" class="hand text-3xl mt-6" aria-live="polite"></p>
+  </section>
+</main>
+
+<button id="musik" class="hidden fixed right-4 bottom-4 z-40 rounded-full bg-white/90 text-[#3b2d6b] p-3" aria-label="Putar atau jeda musik"><i data-lucide="music"></i></button>
+<audio id="lagu" src="lagu.mp3" loop preload="auto"></audio>
+<div id="zoom" class="hidden fixed inset-0 z-50 bg-black/90 p-4 items-center justify-center cursor-zoom-out"><img class="max-h-full max-w-full" alt="Foto diperbesar"></div>
+
+<script>
+// ===== GANTI DI SINI =====
+const NAMA_DIA = "Bbyyyy";
+const TANGGAL_JADIAN = "2025-12-24"; // contoh: "2025-12-23"
+const SURAT = `Setahun ini nggak selalu gampang.
+Ada malam aku cuma bisa dengar suaramu, padahal pengen banget genggam tanganmu.
+
+Tapi tiap duduk di kereta, capeknya hilang, karena di ujung rel itu ada kamu.
+
+Makasih sudah menunggu, sudah sabar, dan sudah jadi tempat pulang paling nyaman.
+
+Dan maaf aku selalu bikin kamu nangis, banyak mau nya banyak ini lah itu lah, itu semua cuma cara caper aku ke kamu, aku pingin selalu
+ngabisin waktu bareng bareng, kita jauh jauh banget tapi. 
+
+Jarak boleh jauh. Hatiku nggak ke mana-mana ko bby.
+
+I love you, hari ini dan seterusnya.`;
+// =========================
+
+const BAB = [
+ ["Sebelum kita pernah ketemu","Cuma lewat layar, tapi rasanya sudah dekat. Sleep call sampai kamu ketiduran duluan.",
+  [[33,"Waktu kita masih sebatas layar"],[34,"Diam-diam aku screenshot"],[35,"Tidur yang nyenyak, sayang"]]],
+ ["Pertama kali aku datang","4 Juli 2026. Jam 00.14 dari Kiaracondong, deg-degannya ikut naik kereta.",
+  [[1,"Tiket menuju kamu"],[2,"Kereta jalan, rindu makin kencang"],[3,"Sampai Pasar Senen"],[4,"Naik KRL, dikit lagi"]]],
+ ["Akhirnya ketemu","Yang biasanya cuma di layar, sekarang ada di pelukan.",
+  [[5,"Pelukan yang ditunggu"],[6,"Kita, versi nyata"],[7,"Pulang, tapi hati ketinggalan"]]],
+ ["Menuju temu kedua","12 Desember 2026. Kali ini aku nggak datang dengan tangan kosong.",
+  [[8,"Disiapin buat kamu"],[9,"Nunggu di Kircon"],[10,"Kampung Bandan, tertunda gara-gara panggilan alam"]]],
+ ["Hari-hari favoritku","Hal biasa jadi istimewa kalau sama kamu.",
+  [[11,"Ngikutin kamu ke mana aja"],[12,"Nemenin milih-milih"],[13,"Jangan dilepas"],[14,"Cantik, pakai pita atau nggak"],[15,"Cermin toko jadi studio foto"],[16,"Muka jelek pun kamu tetepsayang"],[17,"Nempel terus"]]],
+ ["Hadiah hari Minggu","13 Desember. Si kecil bulat ini kamu terima dari aku, biar ada yang nemenin kalau aku jauh.",
+  [[20,"Anggota baru kita"]]],
+ ["Waktu aku pamit","Air mata kamu itu yang paling berat buat aku tinggal. Maaf ya harus pulang dulu. Aku pasti balik.",
+  [[21,"Jangan nangis, sayang"],[22,"Mata yang nahan aku"],[23,"Aku juga berat"],[24,"Pengen aku usap"],[25,"Nanti aku datang lagi"],[26,"Tunggu aku ya"],[27,"Rindunya langsung mulai"]]],
+ ["Pulang lagi","13 Desember. Kacanya basah, mataku hampir ikut.",
+  [[18,"Sampai ketemu lagi, secepatnya"]]],
+ ["Semua versi kamu","Yang iseng, yang manyun, yang cantik. Aku suka semuanya.",
+  [[19,"Kedip maut"],[28,"Tatapan favorit"],[29,"Cantiknya kebangetan"],[30,"Peace dulu"],[31,"Manyun gemes"],[32,"Ngambek lucu"]]]
+];
+
+const $ = s => document.querySelector(s);
+document.querySelectorAll('.nama').forEach(e => e.textContent = NAMA_DIA);
+const mulai = new Date((TANGGAL_JADIAN || "2026-07-04") + "T00:00:00");
+$('#hari').textContent = Math.max(0, Math.floor((Date.now() - mulai) / 864e5)) + " hari";
+$('#ket').textContent = TANGGAL_JADIAN ? "sejak kita jadian" : "sejak perjalanan pertamaku buat ketemu kamu";
+
+$('#cerita').innerHTML = BAB.map(([judul, teks, foto]) => `
+ <section class="py-12">
+  <div class="mx-auto w-px h-16 border-l-4 border-dotted border-pink-200/70"></div>
+  <h2 class="serif text-4xl mt-6">${judul}</h2>
+  <p class="mt-3 opacity-90">${teks}</p>
+  <div class="grid grid-cols-2 gap-4 mt-8 items-start">${foto.map(([n, c], i) => `
+   <figure class="pola ${foto.length % 2 && i === 0 ? 'col-span-2 w-3/4 justify-self-center' : ''} ${i % 2 ? 'rotate-2' : '-rotate-2'}">
+    <img src="foto/${String(n).padStart(2,'0')}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption>
+   </figure>`).join('')}</div>
+ </section>`).join('');
+
+$('#pita').innerHTML = [19,6,28,13,29,15,31,17,30,5,32,14].concat([19,6,28,13,29,15,31,17,30,5,32,14]).map((n,i) =>
+  `<figure class="pola ${i%2?'rotate-3':'-rotate-3'}"><img src="foto/${String(n).padStart(2,'0')}.jpg" alt="Kenangan kita" loading="lazy"></figure>`).join('');
+
+for (let i = 0; i < 90; i++) {
+  const b = document.createElement('i'), u = Math.random() * 3 + 1;
+  b.className = 'bintang';
+  b.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;width:${u}px;height:${u}px;animation-delay:${Math.random()*3}s`;
+  $('#langit').appendChild(b);
+}
+for (let i = 0; i < 14; i++) {
+  const h = document.createElement('span');
+  h.className = 'naik';
+  h.innerHTML = `<i data-lucide="${['heart','sparkles','flower-2'][i%3]}"></i>`;
+  h.style.cssText = `left:${Math.random()*96}%;animation-duration:${12+Math.random()*14}s;animation-delay:-${Math.random()*20}s`;
+  $('#langit').appendChild(h);
+}
+
+function hujan(n) {
+  for (let i = 0; i < n; i++) {
+    const h = document.createElement('div');
+    h.className = 'fall'; h.innerHTML = '<i data-lucide="heart" fill="currentColor"></i>';
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.scale = .4 + Math.random() * .7;
+    h.style.animationDuration = 5 + Math.random() * 5 + 's';
+    h.style.animationDelay = Math.random() * 2 + 's';
+    h.onanimationend = () => h.remove();
+    document.body.appendChild(h);
+  }
+  lucide.createIcons();
+}
+
+const lagu = $('#lagu');
+lagu.onloadedmetadata = () => $('#musik').classList.remove('hidden');
+if (lagu.readyState) lagu.onloadedmetadata();
+$('#musik').onclick = () => lagu.paused ? lagu.play() : lagu.pause();
+$('#buka').onclick = () => { $('#cover').remove(); lagu.play().catch(() => {}); hujan(30); };
+$('#ya').onclick = () => { hujan(70); $('#jawab').textContent = "Yeay! Tunggu aku di Tangsel lagi ya."; };
+
+document.addEventListener('click', e => {
+  const f = e.target.closest('.pola');
+  if (f) { $('#zoom img').src = f.querySelector('img').src; $('#zoom').classList.replace('hidden','flex'); }
+  else if (e.target.closest('#zoom')) $('#zoom').classList.replace('flex','hidden');
+});
+
+new IntersectionObserver((es, ob) => {
+  if (!es[0].isIntersecting) return;
+  ob.disconnect();
+  let i = 0;
+  const t = setInterval(() => { $('#surat').textContent = SURAT.slice(0, ++i); if (i >= SURAT.length) clearInterval(t); }, 35);
+}).observe($('#surat'));
+lucide.createIcons();
+</script>
+</body>
+</html>
